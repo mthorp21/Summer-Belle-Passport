@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Summer Belle Passport 2026 | Morning Belle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Serif+Display:ital@0;1&family=Lato:wght@300;400;700&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --teal:        #2A7A6F;
+  --teal-light:  #3D9E91;
+  --teal-pale:   #E8F5F3;
+  --green:       #99C961;
+  --green-dark:  #4A7C59;
+  --yellow:      #ffde5c;
+  --coral:       #fc826d;
+  --coral-dark:  #D4614A;
+  --amber:       #fbaf41;
+  --sage:        #9bc4bc;
+  --burnt:       #d57136;
+  --orange:      #f46e3b;
+  --charcoal:    #2C2C2A;
+  --charcoal-mid:#4A4A47;
+  --charcoal-lt: #7A7A76;
+  --cream:       #FAF5E9;
+  --cream-dark:  #F0E8D0;
+  --parchment:   #EDE0C4;
+  --ink:         #1A1A16;
+  --gold:        #C8973A;
+  --gold-light:  #E8B84A;
+  --stamp-red:   #B5372A;
+  --stamp-blue:  #2A4A7A;
+  --stamp-green: #2A6A3A;
+  --stamp-gold:  #8B6914;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Lato', sans-serif;
+  background: #1A150E;
+  color: var(--ink);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── GRAIN OVERLAY ── */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 1000;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  opacity: 0.35;
+}
+
+/* ── BACKGROUND SCENE ── */
+.bg-scene {
+  position: fixed; inset: 0; z-index: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 20%, rgba(42,122,111,0.15) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 10% 80%, rgba(200,151,58,0.1) 0%, transparent 50%),
+    radial-gradient(ellipse 50% 50% at 90% 60%, rgba(212,97,74,0.08) 0%, transparent 50%),
+    #1A150E;
+}
+
+/* ── WRAPPER ── */
+.passport-wrapper {
+  position: relative; z-index: 10;
+  max-width: 480px; margin: 0 auto;
+  padding: 40px 20px 80px;
+}
+
+/* ── PASSPORT BOOK ── */
+.passport-book {
+  background: var(--teal);
+  border-radius: 12px 20px 20px 12px;
+  box-shadow:
+    -8px 0 0 #1E5A53,
+    -12px 0 0 #163F3A,
+    0 24px 80px rgba(0,0,0,0.6),
+    inset 0 1px 0 rgba(255,255,255,0.1);
+  overflow: hidden;
+  animation: bookAppear 0.8s cubic-bezier(0.16,1,0.3,1) both;
+}
+
+@keyframes bookAppear {
+  from { opacity: 0; transform: translateY(40px) rotateX(8deg); }
+  to   { opacity: 1; transform: translateY(0) rotateX(0); }
+}
+
+/* ── PASSPORT COVER ── */
+.passport-cover {
+  background: var(--teal);
+  padding: 48px 36px 40px;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  min-height: 580px;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center;
+}
+
+.cover-emboss {
+  position: absolute; inset: 0;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 28px,
+      rgba(255,255,255,0.025) 28px,
+      rgba(255,255,255,0.025) 29px
+    );
+}
+
+.cover-border {
+  position: absolute; inset: 16px;
+  border: 1.5px solid rgba(255,255,255,0.2);
+  border-radius: 8px;
+  pointer-events: none;
+}
+.cover-border::before {
+  content: '';
+  position: absolute; inset: 5px;
+  border: 0.5px solid rgba(255,255,255,0.1);
+  border-radius: 4px;
+}
+
+.cover-seal {
+  width: 110px; height: 110px;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.35);
+  display: flex; align-items: center; justify-content: center;
+  position: relative; z-index: 1;
+  margin-bottom: 28px;
+  background: rgba(0,0,0,0.15);
+  box-shadow:
+    0 0 0 4px rgba(255,255,255,0.08),
+    0 0 0 8px rgba(255,255,255,0.04);
+}
+
+.seal-inner {
+  width: 88px; height: 88px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.2);
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column;
+}
+
+.seal-icon {
+  font-size: 32px;
+  line-height: 1;
+  margin-bottom: 2px;
+}
+
+.seal-text {
+  font-family: 'Special Elite', serif;
+  font-size: 7px; letter-spacing: 1.5px;
+  color: rgba(255,255,255,0.7);
+  text-transform: uppercase;
+}
+
+.cover-country {
+  font-family: 'Special Elite', serif;
+  font-size: 11px; letter-spacing: 3px;
+  color: rgba(255,255,255,0.6);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  position: relative; z-index: 1;
+}
+
+.cover-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 42px; font-weight: 900;
+  color: white; line-height: 1;
+  position: relative; z-index: 1;
+  margin-bottom: 4px;
+}
+
+.cover-title em { font-style: italic; color: var(--yellow); }
+
+.cover-subtitle {
+  font-family: 'Playfair Display', serif;
+  font-size: 16px; font-weight: 400; font-style: italic;
+  color: rgba(255,255,255,0.7);
+  position: relative; z-index: 1;
+  margin-bottom: 32px;
+}
+
+.cover-year {
+  font-family: 'Special Elite', serif;
+  font-size: 28px; letter-spacing: 6px;
+  color: rgba(255,255,255,0.5);
+  position: relative; z-index: 1;
+  margin-bottom: 40px;
+}
+
+.cover-tagline {
+  font-size: 12px; letter-spacing: 1.5px;
+  color: rgba(255,255,255,0.45);
+  text-transform: uppercase;
+  position: relative; z-index: 1;
+}
+
+.cover-open-hint {
+  position: absolute; bottom: 24px; right: 28px;
+  font-size: 11px; letter-spacing: 1px;
+  color: rgba(255,255,255,0.35);
+  text-transform: uppercase;
+  display: flex; align-items: center; gap: 6px;
+  animation: hintPulse 2.5s ease-in-out infinite;
+}
+
+@keyframes hintPulse {
+  0%, 100% { opacity: 0.4; }
+  50%       { opacity: 0.9; }
+}
+
+/* ── INNER PAGES ── */
+.passport-inner {
+  display: none;
+  background: var(--cream);
+  position: relative;
+}
+
+.passport-inner.open { display: block; }
+
+/* Page spine shadow */
+.page-spine {
+  position: absolute; left: 0; top: 0; bottom: 0;
+  width: 20px;
+  background: linear-gradient(to right, rgba(0,0,0,0.15), transparent);
+  pointer-events: none; z-index: 10;
+}
+
+/* ── INFO PAGE ── */
+.info-page {
+  background: var(--parchment);
+  padding: 40px 36px 36px;
+  border-bottom: 2px solid rgba(0,0,0,0.08);
+  position: relative;
+  overflow: hidden;
+}
+
+.info-page::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(153,201,97,0.08) 39px, rgba(153,201,97,0.08) 40px),
+    repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(153,201,97,0.08) 39px, rgba(153,201,97,0.08) 40px);
+}
+
+.info-page-title {
+  font-family: 'Special Elite', serif;
+  font-size: 10px; letter-spacing: 2.5px;
+  color: var(--charcoal-lt);
+  text-transform: uppercase;
+  margin-bottom: 24px;
+  position: relative; z-index: 1;
+}
+
+.info-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+  position: relative; z-index: 1;
+}
+
+.info-field {
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(0,0,0,0.12);
+}
+
+.info-field.full { grid-column: 1 / -1; }
+
+.info-label {
+  font-family: 'Special Elite', serif;
+  font-size: 8px; letter-spacing: 2px;
+  color: var(--charcoal-lt);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.info-value {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px; font-weight: 700;
+  color: var(--charcoal);
+}
+
+.info-value.small { font-size: 14px; }
+
+.passport-number {
+  margin-top: 24px;
+  padding: 14px 20px;
+  background: var(--teal);
+  border-radius: 6px;
+  display: flex; justify-content: space-between; align-items: center;
+  position: relative; z-index: 1;
+}
+
+.pn-label {
+  font-family: 'Special Elite', serif;
+  font-size: 9px; letter-spacing: 2px;
+  color: rgba(255,255,255,0.6);
+  text-transform: uppercase;
+}
+
+.pn-value {
+  font-family: 'Special Elite', serif;
+  font-size: 16px; letter-spacing: 4px;
+  color: white;
+}
+
+/* ── LOCATIONS HEADER ── */
+.locations-header {
+  background: var(--charcoal);
+  padding: 24px 36px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+
+.lh-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px; font-weight: 700; font-style: italic;
+  color: white;
+}
+
+.lh-sub {
+  font-size: 11px; letter-spacing: 1.5px;
+  color: rgba(255,255,255,0.4);
+  text-transform: uppercase;
+}
+
+.lh-progress {
+  display: flex; gap: 6px;
+}
+
+.progress-dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  border: 1.5px solid rgba(255,255,255,0.3);
+  background: transparent;
+  transition: all 0.4s ease;
+}
+
+.progress-dot.stamped {
+  background: var(--green);
+  border-color: var(--green);
+  box-shadow: 0 0 8px rgba(153,201,97,0.6);
+}
+
+/* ── STAMP PAGE ── */
+.stamp-page {
+  padding: 32px 36px;
+  border-bottom: 1px solid rgba(0,0,0,0.08);
+  position: relative;
+  background: var(--cream);
+  overflow: hidden;
+}
+
+.stamp-page::after {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 27px, rgba(0,0,0,0.04) 27px, rgba(0,0,0,0.04) 28px);
+  pointer-events: none;
+}
+
+.stamp-page-location {
+  display: flex; align-items: flex-start; gap: 16px;
+  margin-bottom: 24px;
+  position: relative; z-index: 1;
+}
+
+.location-number {
+  font-family: 'Playfair Display', serif;
+  font-size: 56px; font-weight: 900; font-style: italic;
+  color: rgba(0,0,0,0.06);
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.location-info { flex: 1; }
+
+.location-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px; font-weight: 700;
+  color: var(--charcoal);
+  margin-bottom: 2px;
+}
+
+.location-tag {
+  font-size: 11px; letter-spacing: 1.5px;
+  color: var(--charcoal-lt);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.location-story {
+  font-size: 13px; font-weight: 300;
+  color: var(--charcoal-mid);
+  line-height: 1.6;
+  font-style: italic;
+}
+
+/* ── STAMP ZONE ── */
+.stamp-zone {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px;
+  position: relative; z-index: 1;
+}
+
+.stamp-area {
+  width: 120px; height: 120px;
+  border: 2px dashed rgba(0,0,0,0.15);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column;
+  background: rgba(255,255,255,0.5);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.stamp-area:hover {
+  border-color: var(--teal);
+  background: var(--teal-pale);
+}
+
+.stamp-area.stamped {
+  border: none;
+  background: transparent;
+}
+
+.stamp-placeholder {
+  font-size: 28px; margin-bottom: 4px;
+  opacity: 0.3;
+}
+.stamp-placeholder-text {
+  font-size: 9px; letter-spacing: 1.5px;
+  color: var(--charcoal-lt);
+  text-transform: uppercase;
+  text-align: center;
+}
+
+/* The actual stamps */
+.stamp {
+  display: none;
+  width: 110px; height: 110px;
+  position: relative;
+}
+
+.stamp.visible { display: flex; align-items: center; justify-content: center; }
+
+.stamp-ring {
+  width: 108px; height: 108px;
+  border-radius: 50%;
+  border: 3px solid;
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column;
+  position: relative;
+  animation: stampIn 0.4s cubic-bezier(0.34,1.56,0.64,1) both;
+}
+
+@keyframes stampIn {
+  from { transform: scale(0) rotate(-15deg); opacity: 0; }
+  to   { transform: scale(1) rotate(-6deg); opacity: 1; }
+}
+
+.stamp-1 .stamp-ring { border-color: var(--stamp-red); color: var(--stamp-red); }
+.stamp-2 .stamp-ring { border-color: var(--stamp-blue); color: var(--stamp-blue); }
+.stamp-3 .stamp-ring { border-color: var(--stamp-green); color: var(--stamp-green); }
+.stamp-4 .stamp-ring { border-color: var(--stamp-gold); color: var(--stamp-gold); }
+
+.stamp-ring::before {
+  content: '';
+  position: absolute; inset: 5px;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  opacity: 0.4;
+}
+
+.stamp-emoji { font-size: 28px; line-height: 1; margin-bottom: 2px; }
+
+.stamp-main-text {
+  font-family: 'Special Elite', serif;
+  font-size: 9px; letter-spacing: 1.5px;
+  text-transform: uppercase;
+  text-align: center;
+  line-height: 1.3;
+}
+
+.stamp-date {
+  font-family: 'Special Elite', serif;
+  font-size: 7px; letter-spacing: 1px;
+  opacity: 0.6;
+  margin-top: 2px;
+}
+
+/* Ink bleed effect on stamps */
+.stamp-1 .stamp-ring { box-shadow: 0 0 0 1px rgba(181,55,42,0.2), inset 0 0 8px rgba(181,55,42,0.05); }
+.stamp-2 .stamp-ring { box-shadow: 0 0 0 1px rgba(42,74,122,0.2), inset 0 0 8px rgba(42,74,122,0.05); }
+.stamp-3 .stamp-ring { box-shadow: 0 0 0 1px rgba(42,106,58,0.2), inset 0 0 8px rgba(42,106,58,0.05); }
+.stamp-4 .stamp-ring { box-shadow: 0 0 0 1px rgba(139,105,20,0.2), inset 0 0 8px rgba(139,105,20,0.05); }
+
+.stamp-visit-info {
+  flex: 1;
+}
+
+.visit-label {
+  font-family: 'Special Elite', serif;
+  font-size: 8px; letter-spacing: 2px;
+  color: var(--charcoal-lt);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.visit-detail {
+  margin-bottom: 8px;
+}
+
+.visit-detail-label {
+  font-size: 10px; letter-spacing: 1px;
+  color: var(--charcoal-lt);
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+
+.visit-detail-line {
+  height: 1px;
+  background: rgba(0,0,0,0.12);
+  margin-bottom: 12px;
+}
+
+.visit-detail-value {
+  font-family: 'Playfair Display', serif;
+  font-size: 15px;
+  color: var(--charcoal);
+}
+
+/* ── REWARD PAGE ── */
+.reward-page {
+  background: var(--charcoal);
+  padding: 40px 36px;
+  position: relative;
+  overflow: hidden;
+}
+
+.reward-page::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 50%, rgba(153,201,97,0.08) 0%, transparent 70%);
+}
+
+.reward-locked {
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center;
+  position: relative; z-index: 1;
+  padding: 20px 0;
+}
+
+.reward-locked.unlocked .lock-icon { animation: unlockPop 0.5s cubic-bezier(0.34,1.56,0.64,1) both; }
+
+@keyframes unlockPop {
+  from { transform: scale(0.5) rotate(-10deg); }
+  to   { transform: scale(1) rotate(0deg); }
+}
+
+.lock-icon {
+  font-size: 48px; margin-bottom: 20px;
+  filter: grayscale(0.5);
+}
+
+.reward-eyebrow {
+  font-family: 'Special Elite', serif;
+  font-size: 9px; letter-spacing: 2.5px;
+  color: rgba(255,255,255,0.35);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.reward-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px; font-weight: 900; font-style: italic;
+  color: white;
+  margin-bottom: 12px;
+  line-height: 1.2;
+}
+
+.reward-desc {
+  font-size: 14px; font-weight: 300;
+  color: rgba(255,255,255,0.5);
+  line-height: 1.65;
+  max-width: 300px;
+  margin-bottom: 24px;
+}
+
+.reward-progress-text {
+  font-family: 'Special Elite', serif;
+  font-size: 11px; letter-spacing: 1.5px;
+  color: var(--green);
+  text-transform: uppercase;
+}
+
+.reward-unlocked-content {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative; z-index: 1;
+}
+
+.reward-unlocked-content.show { display: flex; }
+
+.reward-badge {
+  width: 120px; height: 120px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--yellow), var(--amber));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 48px;
+  margin-bottom: 20px;
+  box-shadow: 0 0 40px rgba(255,222,92,0.3);
+  animation: badgeGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes badgeGlow {
+  from { box-shadow: 0 0 20px rgba(255,222,92,0.2); }
+  to   { box-shadow: 0 0 60px rgba(255,222,92,0.5); }
+}
+
+.reward-unlocked-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px; font-weight: 900; font-style: italic;
+  color: var(--yellow);
+  margin-bottom: 8px;
+}
+
+.reward-unlocked-desc {
+  font-size: 15px; font-weight: 300;
+  color: rgba(255,255,255,0.7);
+  line-height: 1.65;
+  max-width: 280px;
+  margin-bottom: 20px;
+}
+
+.reward-cta {
+  display: inline-block;
+  padding: 14px 32px;
+  background: var(--teal);
+  color: white;
+  font-size: 13px; font-weight: 700;
+  letter-spacing: 1px; text-transform: uppercase;
+  border-radius: 100px;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s;
+}
+
+.reward-cta:hover { background: var(--teal-light); transform: translateY(-1px); }
+
+/* ── BACK COVER ── */
+.back-cover {
+  background: var(--teal);
+  padding: 32px 36px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.back-cover::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: repeating-linear-gradient(
+    0deg, transparent, transparent 28px,
+    rgba(255,255,255,0.03) 28px, rgba(255,255,255,0.03) 29px
+  );
+}
+
+.back-brand {
+  font-family: 'Playfair Display', serif;
+  font-size: 14px; font-weight: 700; font-style: italic;
+  color: rgba(255,255,255,0.6);
+  position: relative; z-index: 1;
+  margin-bottom: 4px;
+}
+
+.back-handle {
+  font-size: 11px; letter-spacing: 2px;
+  color: rgba(255,255,255,0.35);
+  text-transform: uppercase;
+  position: relative; z-index: 1;
+}
+
+/* ── PAGE NAV ── */
+.page-nav {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 20px;
+  background: rgba(255,255,255,0.06);
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+.page-nav-btn {
+  font-size: 11px; letter-spacing: 1px;
+  color: rgba(255,255,255,0.5);
+  text-transform: uppercase;
+  cursor: pointer;
+  padding: 8px 16px;
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 100px;
+  background: transparent;
+  transition: all 0.2s;
+  font-family: 'Lato', sans-serif;
+}
+
+.page-nav-btn:hover { background: rgba(255,255,255,0.1); color: white; }
+.page-nav-btn:disabled { opacity: 0.2; cursor: default; }
+
+.page-indicator {
+  font-family: 'Special Elite', serif;
+  font-size: 11px; letter-spacing: 2px;
+  color: rgba(255,255,255,0.35);
+}
+
+/* ── STAMP RESET ── */
+.reset-bar {
+  text-align: center;
+  padding: 12px;
+  position: relative; z-index: 10;
+}
+
+.reset-btn {
+  font-size: 10px; letter-spacing: 1.5px;
+  color: rgba(255,255,255,0.2);
+  text-transform: uppercase;
+  cursor: pointer;
+  background: none; border: none;
+  font-family: 'Lato', sans-serif;
+  transition: color 0.2s;
+}
+
+.reset-btn:hover { color: rgba(255,255,255,0.5); }
+
+/* ── OUTSIDE WRAPPER TITLE ── */
+.outside-title {
+  text-align: center;
+  padding: 0 20px 32px;
+  animation: fadeUp 0.8s 0.3s ease both;
+  opacity: 0;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.outside-title h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 13px; font-weight: 400; font-style: italic;
+  color: rgba(255,255,255,0.35);
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+}
+
+.outside-title p {
+  font-size: 11px; letter-spacing: 2px;
+  color: rgba(255,255,255,0.2);
+  text-transform: uppercase;
+}
+
+/* ── CONFETTI ── */
+.confetti-container {
+  position: fixed; inset: 0;
+  pointer-events: none; z-index: 999;
+  overflow: hidden;
+}
+
+.confetti-piece {
+  position: absolute;
+  width: 8px; height: 8px;
+  border-radius: 1px;
+  animation: confettiFall linear both;
+  top: -20px;
+}
+
+@keyframes confettiFall {
+  0%   { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+}
+
+/* ── DIVIDERS ── */
+.page-divider {
+  height: 1px;
+  background: rgba(0,0,0,0.08);
+  margin: 0 36px;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 520px) {
+  .passport-wrapper { padding: 20px 12px 60px; }
+  .stamp-zone { flex-direction: column; align-items: flex-start; }
+  .stamp-area { width: 100px; height: 100px; }
+}
+</style>
+</head>
+<body>
+
+<div class="bg-scene"></div>
+<div class="confetti-container" id="confettiContainer"></div>
+
+<div class="passport-wrapper">
+
+  <div class="outside-title">
+    <h1>Morning Belle</h1>
+    <p>Summer 2026 · Official Passport</p>
+  </div>
+
+  <div class="passport-book" id="passportBook">
+
+    <!-- COVER -->
+    <div class="passport-cover" id="passportCover" onclick="openPassport()">
+      <div class="cover-emboss"></div>
+      <div class="cover-border"></div>
+
+      <div class="cover-seal">
+        <div class="seal-inner">
+          <div class="seal-icon">🌱</div>
+          <div class="seal-text">Morning Belle</div>
+        </div>
+      </div>
+
+      <div class="cover-country">Grand Rapids, Michigan</div>
+      <div class="cover-title"><em>Belle</em> Together.</div>
+      <div class="cover-subtitle">Summer Travel Passport</div>
+      <div class="cover-year">2 0 2 6</div>
+      <div class="cover-tagline">Visit all four · Collect every stamp</div>
+
+      <div class="cover-open-hint">
+        Open passport ›
+      </div>
+    </div>
+
+    <!-- INNER PAGES -->
+    <div class="passport-inner" id="passportInner">
+      <div class="page-spine"></div>
+
+      <!-- PAGE 1: BEARER INFO -->
+      <div class="page" id="page-0">
+        <div class="info-page">
+          <div class="info-page-title">Official Passport of the Bearer</div>
+          <div class="info-grid">
+            <div class="info-field full">
+              <div class="info-label">Bearer</div>
+              <div class="info-value">Morning Belle Guest</div>
+            </div>
+            <div class="info-field">
+              <div class="info-label">Issued</div>
+              <div class="info-value small">Summer 2026</div>
+            </div>
+            <div class="info-field">
+              <div class="info-label">Expires</div>
+              <div class="info-value small">Sept 1, 2026</div>
+            </div>
+            <div class="info-field full">
+              <div class="info-label">Valid At</div>
+              <div class="info-value small">Standale · Bridge St · Breton Village · East Beltline</div>
+            </div>
+            <div class="info-field full">
+              <div class="info-label">Purpose</div>
+              <div class="info-value small">Explore. Collect. Belong.</div>
+            </div>
+          </div>
+          <div class="passport-number">
+            <div>
+              <div class="pn-label">Passport No.</div>
+              <div class="pn-value">MB · 2026 · S</div>
+            </div>
+            <div style="font-size:11px;letter-spacing:1px;color:rgba(255,255,255,0.5);">@morningbellebrunch</div>
+          </div>
+        </div>
+
+        <div class="locations-header">
+          <div>
+            <div class="lh-title">Your Four Belles.</div>
+            <div class="lh-sub">Stamps collected: <span id="stampCount">0</span> of 4</div>
+          </div>
+          <div class="lh-progress" id="progressDots">
+            <div class="progress-dot" id="dot-0"></div>
+            <div class="progress-dot" id="dot-1"></div>
+            <div class="progress-dot" id="dot-2"></div>
+            <div class="progress-dot" id="dot-3"></div>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- PAGE 2: LOCATION 1 -->
+      <div class="page" id="page-1" style="display:none;">
+        <div class="stamp-page">
+          <div class="stamp-page-location">
+            <div class="location-number">01</div>
+            <div class="location-info">
+              <div class="location-name">Standale</div>
+              <div class="location-tag">Location 1004 · The Newest Belle · 355 Wilson Ave NW, Walker</div>
+              <div class="location-story">Grand Opening energy. A new community discovering what Morning Belle means. The newest chapter in the story.</div>
+            </div>
+          </div>
+
+          <div class="stamp-zone">
+            <div class="stamp-area" id="stamp-area-0" onclick="addStamp(0)">
+              <div class="stamp-placeholder">🌱</div>
+              <div class="stamp-placeholder-text">Tap to<br>stamp</div>
+              <div class="stamp stamp-1" id="stamp-0">
+                <div class="stamp-ring">
+                  <div class="stamp-emoji">🌻</div>
+                  <div class="stamp-main-text">Standale<br>The Newest Belle</div>
+                  <div class="stamp-date">Summer 2026</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="stamp-visit-info">
+              <div class="visit-label">Visit Record</div>
+              <div class="visit-detail">
+                <div class="visit-detail-label">Location</div>
+                <div class="visit-detail-line"></div>
+              </div>
+              <div class="visit-detail">
+                <div class="visit-detail-label">Your Order</div>
+                <div class="visit-detail-line"></div>
+              </div>
+              <div class="visit-detail">
+                <div class="visit-detail-label">Who I Brought</div>
+                <div class="visit-detail-line"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PAGE 3: LOCATION 2 -->
+      <div class="page" id="page-2" style="display:none;">
+        <div class="stamp-page">
+          <div class="stamp-page-location">
+            <div class="location-number">02</div>
+            <div class="location-info">
+              <div class="location-name">Bridge Street</div>
+              <div class="location-tag">Location 1002 · The West Side · 434 Bridge St NW</div>
+              <div class="location-story">West side energy. A neighborhood that claimed Morning Belle as its own from day one.</div>
+            </div>
+          </div>
+
+          <div class="stamp-zone">
+            <div class="stamp-area" id="stamp-area-1" onclick="addStamp(1)">
+              <div class="stamp-placeholder">🌱</div>
+              <div class="stamp-placeholder-text">Tap to<br>stamp</div>
+              <div class="stamp stamp-2" id="stamp-1">
+                <div class="stamp-ring">
+                  <div class="stamp-emoji">☕</div>
+                  <div class="stamp-main-text">Bridge Street<br>The West Side</div>
+                  <div class="stamp-date">Summer 2026</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="stamp-visit-info">
+              <div class="visit-label">Visit Record</div>
+              <div class="visit-detail">
+                <div class="visit-detail-label">Location</div>
+                <div class="visit-detail-line"></div>
+              </div>
+              <div class="visit-detail">
+                <div class="visit-detail-label">Your Order</div>
+                <div class="visit-detail-line"></div>
+              </div>
+              <div class="visit-detail">
+                <div class="visit-detail-label">Who I Brought</div>
+                <div class="visit-detail-line"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PAGE 4: LOCATION 3 -->
+      <div class="page" id="page-3" style="display:none;">
+        <div class="stamp-page">
+          <div class="stamp-page-location">
+            <div class="location-number">03</div>
+            <div class="location-info">
+              <div class="location-name">Breton Village</div>
+              <div class="location-tag">Location 1003 · The Village · 1962 Breton Rd SE</div>
+              <div class="location-story">Tucked into Breton Village. The one guests find and immediately tell someone about.</div>
+            </div>
+          </div>
+
+          <div class="stamp-zone">
+            <div class="stamp-area" id="stamp-area-2" onclick="addStamp(2)">
+              <div class="stamp-placeholder">🌱</div>
+              <div class="stamp-placeholder-text">Tap to<br>stamp</div>
+              <div class="stamp stamp-3" id="stamp-2">
+                <div class="stamp-ring">
+                  <div class="stamp-emoji">🥂</div>
+                  <div class="stamp-main-text">Breton Village<br>The Village</div>
+                  <div class="stamp-date">Summer 2026</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="stamp-visit-info">
+              <div class="visit-label">Visit Record</div>
+              <div class="visit-detail">
+                <div class="visit-detail-label">Location</div>
+                <div class="visit-detail-line"></div>
+              </div>
+              <div class="visit-detail">
+                <div class="visit-detail-label">Your Order</div>
+                <div class="visit-detail-line"></div>
+              </div>
+              <div class="visit-detail">
+                <div class="visit-detail-label">Who I Brought</div>
+                <div class="visit-detail-line"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PAGE 5: LOCATION 4 -->
+      <div class="page" id="page-4" style="display:none;">
+        <div class="stamp-page">
+          <div class="stamp-page-location">
+            <div class="location-number">04</div>
+            <div class="location-info">
+              <div class="location-name">East Beltline</div>
+              <div class="location-tag">Location 1001 · The Original · 1600 E Beltline Ave NE</div>
+              <div class="location-story">Where it all started. The original Morning Belle. The room every other location was built in the image of.</div>
+            </div>
+          </div>
+
+          <div class="stamp-zone">
+            <div class="stamp-area" id="stamp-area-3" onclick="addStamp(3)">
+              <div class="stamp-placeholder">🌱</div>
+              <div class="stamp-placeholder-text">Tap to<br>stamp</div>
+              <div class="stamp stamp-4" id="stamp-3">
+                <div class="stamp-ring">
+                  <div class="stamp-emoji">🌱</div>
+                  <div class="stamp-main-text">East Beltline<br>The Original</div>
+                  <div class="stamp-date">Summer 2026</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="stamp-visit-info">
+              <div class="visit-label">Visit Record</div>
+              <div class="visit-detail">
+                <div class="visit-detail-label">Location</div>
+                <div class="visit-detail-line"></div>
+              </div>
+              <div class="visit-detail">
+                <div class="visit-detail-label">Your Order</div>
+                <div class="visit-detail-line"></div>
+              </div>
+              <div class="visit-detail">
+                <div class="visit-detail-label">Who I Brought</div>
+                <div class="visit-detail-line"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+            <!-- PAGE 6: REWARD -->
+      <div class="page" id="page-5" style="display:none;">
+        <div class="reward-page">
+          <div class="reward-locked" id="rewardLocked">
+            <div class="lock-icon">🔒</div>
+            <div class="reward-eyebrow">Complete All Four Locations</div>
+            <div class="reward-title">Something worth<br>the journey.</div>
+            <div class="reward-desc">Collect all four stamps this summer and unlock your Belle Together reward. Visit every location. Bring your people.</div>
+            <div class="reward-progress-text" id="rewardProgressText">0 of 4 stamps collected</div>
+          </div>
+          <div class="reward-unlocked-content" id="rewardUnlocked">
+            <div class="reward-badge">🌟</div>
+            <div class="reward-unlocked-title">You did it.</div>
+            <div class="reward-unlocked-desc">All four Belles. All summer. Show this screen to your Gardener to claim your Belle Together reward.</div>
+            <button class="reward-cta">Claim My Reward</button>
+          </div>
+        </div>
+
+        <div class="back-cover">
+          <div class="back-brand">Morning Belle</div>
+          <div class="back-handle">@morningbellebrunch</div>
+        </div>
+      </div>
+
+      <!-- NAV -->
+      <div style="background:#1A150E;">
+        <div class="page-nav">
+          <button class="page-nav-btn" id="prevBtn" onclick="changePage(-1)" disabled>← Back</button>
+          <div class="page-indicator" id="pageIndicator">1 / 6</div>
+          <button class="page-nav-btn" id="nextBtn" onclick="changePage(1)">Next →</button>
+        </div>
+        <div class="reset-bar">
+          <button class="reset-btn" onclick="resetPassport()">Reset Passport</button>
+        </div>
+      </div>
+
+    </div><!-- /passport-inner -->
+  </div><!-- /passport-book -->
+
+</div><!-- /passport-wrapper -->
+
+<script>
+let currentPage = 0;
+const TOTAL_PAGES = 6;
+let stamps = [false, false, false, false];
+let passportOpen = false;
+
+function openPassport() {
+  if (passportOpen) return;
+  passportOpen = true;
+  const cover = document.getElementById('passportCover');
+  const inner = document.getElementById('passportInner');
+  cover.style.display = 'none';
+  inner.classList.add('open');
+  showPage(0);
+}
+
+function showPage(n) {
+  for (let i = 0; i < TOTAL_PAGES; i++) {
+    const p = document.getElementById('page-' + i);
+    if (p) p.style.display = i === n ? 'block' : 'none';
+  }
+  document.getElementById('pageIndicator').textContent = (n + 1) + ' / ' + TOTAL_PAGES;
+  document.getElementById('prevBtn').disabled = n === 0;
+  document.getElementById('nextBtn').disabled = n === TOTAL_PAGES - 1;
+  currentPage = n;
+}
+
+function changePage(dir) {
+  const next = currentPage + dir;
+  if (next >= 0 && next < TOTAL_PAGES) showPage(next);
+}
+
+function addStamp(idx) {
+  if (stamps[idx]) return;
+  stamps[idx] = true;
+
+  const area = document.getElementById('stamp-area-' + idx);
+  const stamp = document.getElementById('stamp-' + idx);
+  const placeholder = area.querySelector('.stamp-placeholder');
+  const placeholderText = area.querySelector('.stamp-placeholder-text');
+
+  if (placeholder) placeholder.style.display = 'none';
+  if (placeholderText) placeholderText.style.display = 'none';
+  area.classList.add('stamped');
+  stamp.classList.add('visible');
+
+  updateProgress();
+  spawnConfetti();
+}
+
+function updateProgress() {
+  const count = stamps.filter(Boolean).length;
+  document.getElementById('stampCount').textContent = count;
+  document.getElementById('rewardProgressText').textContent = count + ' of 4 stamps collected';
+
+  stamps.forEach((s, i) => {
+    const dot = document.getElementById('dot-' + i);
+    if (dot) {
+      if (s) dot.classList.add('stamped');
+      else dot.classList.remove('stamped');
+    }
+  });
+
+  if (count === 4) {
+    setTimeout(() => {
+      document.getElementById('rewardLocked').style.display = 'none';
+      document.getElementById('rewardUnlocked').classList.add('show');
+      spawnConfetti(60);
+    }, 600);
+  }
+}
+
+function spawnConfetti(count = 20) {
+  const container = document.getElementById('confettiContainer');
+  const colors = ['#99C961','#ffde5c','#fc826d','#fbaf41','#9bc4bc','#2A7A6F','#f46e3b'];
+  for (let i = 0; i < count; i++) {
+    const piece = document.createElement('div');
+    piece.className = 'confetti-piece';
+    piece.style.left = Math.random() * 100 + 'vw';
+    piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+    piece.style.width = (Math.random() * 8 + 4) + 'px';
+    piece.style.height = (Math.random() * 8 + 4) + 'px';
+    piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '1px';
+    piece.style.animationDuration = (Math.random() * 2 + 1.5) + 's';
+    piece.style.animationDelay = (Math.random() * 0.5) + 's';
+    container.appendChild(piece);
+    setTimeout(() => piece.remove(), 3000);
+  }
+}
+
+function resetPassport() {
+  stamps = [false, false, false, false];
+  for (let i = 0; i < 4; i++) {
+    const area = document.getElementById('stamp-area-' + i);
+    const stamp = document.getElementById('stamp-' + i);
+    if (area) area.classList.remove('stamped');
+    if (stamp) stamp.classList.remove('visible');
+    const ph = area?.querySelector('.stamp-placeholder');
+    const pht = area?.querySelector('.stamp-placeholder-text');
+    if (ph) ph.style.display = '';
+    if (pht) pht.style.display = '';
+  }
+  document.getElementById('rewardLocked').style.display = '';
+  document.getElementById('rewardUnlocked').classList.remove('show');
+  updateProgress();
+}
+
+// Keyboard nav
+document.addEventListener('keydown', e => {
+  if (!passportOpen) return;
+  if (e.key === 'ArrowRight') changePage(1);
+  if (e.key === 'ArrowLeft') changePage(-1);
+});
+</script>
+</body>
+</html>
