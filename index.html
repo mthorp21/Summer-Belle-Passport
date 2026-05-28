@@ -31,10 +31,10 @@
   --ink:         #1A1A16;
   --gold:        #C8973A;
   --gold-light:  #E8B84A;
-  --stamp-red:   #B5372A;
-  --stamp-blue:  #2A4A7A;
-  --stamp-green: #2A6A3A;
-  --stamp-gold:  #8B6914;
+  --stamp-red:   #d57136;
+  --stamp-blue:  #3c5c68;
+  --stamp-green: #99C961;
+  --stamp-gold:  #fbaf41;
 }
 
 html { scroll-behavior: smooth; }
@@ -206,12 +206,20 @@ body::before {
 }
 
 .cover-open-hint {
-  position: absolute; bottom: 24px; right: 28px;
-  font-size: 11px; letter-spacing: 1px;
-  color: rgba(255,255,255,0.35);
+  position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 10px;
+  background: var(--yellow);
+  color: #1A1A16;
+  font-family: 'Lato', sans-serif;
+  font-size: 13px; font-weight: 700; letter-spacing: 2px;
   text-transform: uppercase;
-  display: flex; align-items: center; gap: 6px;
+  padding: 12px 28px;
+  border-radius: 100px;
+  white-space: nowrap;
   animation: hintPulse 2.5s ease-in-out infinite;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  z-index: 5;
+  cursor: pointer;
 }
 
 @keyframes hintPulse {
@@ -249,8 +257,8 @@ body::before {
   content: '';
   position: absolute; inset: 0;
   background-image:
-    repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(153,201,97,0.08) 39px, rgba(153,201,97,0.08) 40px),
-    repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(153,201,97,0.08) 39px, rgba(153,201,97,0.08) 40px);
+    repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(153,201,97,0.12) 39px, rgba(153,201,97,0.12) 40px),
+    repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(153,201,97,0.12) 39px, rgba(153,201,97,0.12) 40px);
 }
 
 .info-page-title {
@@ -293,7 +301,7 @@ body::before {
 .passport-number {
   margin-top: 24px;
   padding: 14px 20px;
-  background: var(--teal);
+  background: #3c5c68;
   border-radius: 6px;
   display: flex; justify-content: space-between; align-items: center;
   position: relative; z-index: 1;
@@ -314,7 +322,7 @@ body::before {
 
 /* ── LOCATIONS HEADER ── */
 .locations-header {
-  background: var(--charcoal);
+  background: #3c5c68;
   padding: 24px 36px;
   display: flex; align-items: center; justify-content: space-between;
 }
@@ -343,8 +351,8 @@ body::before {
 }
 
 .progress-dot.stamped {
-  background: var(--green);
-  border-color: var(--green);
+  background: #99C961;
+  border-color: #99C961;
   box-shadow: 0 0 8px rgba(153,201,97,0.6);
 }
 
@@ -400,6 +408,18 @@ body::before {
   color: var(--charcoal-mid);
   line-height: 1.6;
   font-style: italic;
+}
+
+
+/* ── LOCATION IMAGE ── */
+.location-photo {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  display: block;
+  border: 2px solid rgba(0,0,0,0.06);
 }
 
 /* ── STAMP ZONE ── */
@@ -649,7 +669,7 @@ body::before {
 .reward-cta {
   display: inline-block;
   padding: 14px 32px;
-  background: var(--teal);
+  background: #99C961;
   color: white;
   font-size: 13px; font-weight: 700;
   letter-spacing: 1px; text-transform: uppercase;
@@ -659,7 +679,7 @@ body::before {
   transition: all 0.2s;
 }
 
-.reward-cta:hover { background: var(--teal-light); transform: translateY(-1px); }
+.reward-cta:hover { background: #fbaf41; transform: translateY(-1px); }
 
 /* ── BACK COVER ── */
 .back-cover {
@@ -698,7 +718,7 @@ body::before {
 .page-nav {
   display: flex; align-items: center; justify-content: space-between;
   padding: 16px 20px;
-  background: rgba(255,255,255,0.06);
+  background: #3c5c68;
   border-top: 1px solid rgba(255,255,255,0.08);
 }
 
@@ -838,7 +858,7 @@ body::before {
       <div class="cover-tagline">Visit all four · Collect every stamp</div>
 
       <div class="cover-open-hint">
-        Open passport ›
+        🌱 Open Your Passport
       </div>
     </div>
 
@@ -861,7 +881,7 @@ body::before {
             </div>
             <div class="info-field">
               <div class="info-label">Expires</div>
-              <div class="info-value small">Sept 1, 2026</div>
+              <div class="info-value small">Sept 7, 2026</div>
             </div>
             <div class="info-field full">
               <div class="info-label">Valid At</div>
@@ -908,6 +928,8 @@ body::before {
             </div>
           </div>
 
+          <img class="location-photo" src="https://morningbellebrunch.com/wp-content/uploads/2025/05/MorningBelle_Standale-e1774282976226-1024x587.jpg" alt="Morning Belle location photo" onerror="this.style.display='none'">
+
           <div class="stamp-zone">
             <div class="stamp-area" id="stamp-area-0" onclick="addStamp(0)">
               <div class="stamp-placeholder">🌱</div>
@@ -951,6 +973,8 @@ body::before {
               <div class="location-story">West side energy. A neighborhood that claimed Morning Belle as its own from day one.</div>
             </div>
           </div>
+
+          <img class="location-photo" src="https://morningbellebrunch.com/wp-content/uploads/2024/03/404283638_826529506149544_5869251055256777611_n-1024x582.jpg" alt="Morning Belle location photo" onerror="this.style.display='none'">
 
           <div class="stamp-zone">
             <div class="stamp-area" id="stamp-area-1" onclick="addStamp(1)">
@@ -996,6 +1020,8 @@ body::before {
             </div>
           </div>
 
+          <img class="location-photo" src="https://morningbellebrunch.com/wp-content/uploads/2024/06/Image-7-e1778593251283.jpg" alt="Morning Belle location photo" onerror="this.style.display='none'">
+
           <div class="stamp-zone">
             <div class="stamp-area" id="stamp-area-2" onclick="addStamp(2)">
               <div class="stamp-placeholder">🌱</div>
@@ -1039,6 +1065,8 @@ body::before {
               <div class="location-story">Where it all started. The original Morning Belle. The room every other location was built in the image of.</div>
             </div>
           </div>
+
+          <img class="location-photo" src="https://morningbellebrunch.com/wp-content/uploads/2024/03/Screenshot-2024-03-20-at-11.03.00%20AM-1024x674.png" alt="Morning Belle location photo" onerror="this.style.display='none'">
 
           <div class="stamp-zone">
             <div class="stamp-area" id="stamp-area-3" onclick="addStamp(3)">
@@ -1135,14 +1163,25 @@ function showPage(n) {
     if (p) p.style.display = i === n ? 'block' : 'none';
   }
   document.getElementById('pageIndicator').textContent = (n + 1) + ' / ' + TOTAL_PAGES;
-  document.getElementById('prevBtn').disabled = n === 0;
+  document.getElementById('prevBtn').disabled = false;
+  document.getElementById('prevBtn').textContent = n === 0 ? '← Cover' : '← Back';
   document.getElementById('nextBtn').disabled = n === TOTAL_PAGES - 1;
   currentPage = n;
 }
 
 function changePage(dir) {
+  if (dir === -1 && currentPage === 0) {
+    returnToCover();
+    return;
+  }
   const next = currentPage + dir;
   if (next >= 0 && next < TOTAL_PAGES) showPage(next);
+}
+
+function returnToCover() {
+  document.getElementById('passportCover').style.display = '';
+  document.getElementById('passportInner').classList.remove('open');
+  passportOpen = false;
 }
 
 function addStamp(idx) {
