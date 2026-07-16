@@ -622,10 +622,31 @@ body::before {
   margin-bottom: 2px;
 }
 
-.visit-detail-line {
-  height: 1px;
-  background: rgba(0,0,0,0.12);
+.visit-detail-input {
+  display: block;
+  width: 100%;
+  height: 24px;
+  border: none;
+  border-bottom: 1px solid rgba(0,0,0,0.2);
+  background: transparent;
+  font-family: 'Playfair Display', serif;
+  font-size: 14px;
+  color: var(--charcoal);
   margin-bottom: 12px;
+  padding: 0 0 4px;
+  outline: none;
+}
+
+.visit-detail-input::placeholder {
+  font-family: 'Lato', sans-serif;
+  font-size: 11px;
+  font-style: italic;
+  color: var(--charcoal-lt);
+  opacity: 0.55;
+}
+
+.visit-detail-input:focus {
+  border-bottom-color: var(--teal);
 }
 
 .visit-detail-value {
@@ -1199,7 +1220,7 @@ body::before {
               <div class="info-value small">Summer 2026</div>
             </div>
             <div class="info-field">
-              <div class="info-label">Expires</div>
+              <div class="info-label">Journey Ends</div>
               <div class="info-value small">Sept 7, 2026</div>
             </div>
             <div class="info-field full">
@@ -1276,11 +1297,11 @@ body::before {
               <div class="visit-label">Visit Record</div>
               <div class="visit-detail">
                 <div class="visit-detail-label">Your Order</div>
-                <div class="visit-detail-line"></div>
+                <input type="text" class="visit-detail-input" id="order-standale" placeholder="What did you have?">
               </div>
               <div class="visit-detail">
                 <div class="visit-detail-label">Who I Brought</div>
-                <div class="visit-detail-line"></div>
+                <input type="text" class="visit-detail-input" id="brought-standale" placeholder="Who joined you?">
               </div>
             </div>
           </div>
@@ -1321,11 +1342,11 @@ body::before {
               <div class="visit-label">Visit Record</div>
               <div class="visit-detail">
                 <div class="visit-detail-label">Your Order</div>
-                <div class="visit-detail-line"></div>
+                <input type="text" class="visit-detail-input" id="order-bridge" placeholder="What did you have?">
               </div>
               <div class="visit-detail">
                 <div class="visit-detail-label">Who I Brought</div>
-                <div class="visit-detail-line"></div>
+                <input type="text" class="visit-detail-input" id="brought-bridge" placeholder="Who joined you?">
               </div>
             </div>
           </div>
@@ -1366,11 +1387,11 @@ body::before {
               <div class="visit-label">Visit Record</div>
               <div class="visit-detail">
                 <div class="visit-detail-label">Your Order</div>
-                <div class="visit-detail-line"></div>
+                <input type="text" class="visit-detail-input" id="order-breton" placeholder="What did you have?">
               </div>
               <div class="visit-detail">
                 <div class="visit-detail-label">Who I Brought</div>
-                <div class="visit-detail-line"></div>
+                <input type="text" class="visit-detail-input" id="brought-breton" placeholder="Who joined you?">
               </div>
             </div>
           </div>
@@ -1411,11 +1432,11 @@ body::before {
               <div class="visit-label">Visit Record</div>
               <div class="visit-detail">
                 <div class="visit-detail-label">Your Order</div>
-                <div class="visit-detail-line"></div>
+                <input type="text" class="visit-detail-input" id="order-eastbeltline" placeholder="What did you have?">
               </div>
               <div class="visit-detail">
                 <div class="visit-detail-label">Who I Brought</div>
-                <div class="visit-detail-line"></div>
+                <input type="text" class="visit-detail-input" id="brought-eastbeltline" placeholder="Who joined you?">
               </div>
             </div>
           </div>
@@ -1693,6 +1714,10 @@ function resetPassport() {
   }
   document.getElementById('rewardLocked').style.display = '';
   document.getElementById('rewardUnlocked').classList.remove('show');
+
+  const nameInput = document.getElementById('guestNameInput');
+  if (nameInput) nameInput.value = '';
+  document.querySelectorAll('.visit-detail-input').forEach(inp => inp.value = '');
 
   const checkbox = document.getElementById('redemptionCheckbox');
   const text = document.getElementById('redemptionText');
